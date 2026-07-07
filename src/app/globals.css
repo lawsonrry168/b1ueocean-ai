@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #071b3a;
+  --navy-800: #0b2a56;
+  --navy-700: #103a74;
+  --ocean: #138bff;
+  --ocean-600: #0d76e0;
+  --sky: #2dd4ff;
+  --gold: #f6b63e;
+  --surface: #f8fafc;
+  --line: #e8eef4;
+  --ink: #0f172a;
+  --ink-soft: #64748b;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-ocean: var(--ocean);
+  --color-ocean-600: var(--ocean-600);
+  --color-sky: var(--sky);
+  --color-gold: var(--gold);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --font-sans: var(--font-geist), var(--font-noto-tc), "PingFang TC",
+    ui-sans-serif, system-ui, sans-serif;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-geist), var(--font-noto-tc), "PingFang TC",
+    ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(19, 139, 255, 0.16);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ocean);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Tailwind 4 preflight sets buttons to cursor:default; restore pointer
+   affordance for all interactive controls. */
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Infinite marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Ambient grain-free radial washes */
+.hero-wash {
+  background:
+    radial-gradient(58% 48% at 82% 22%, rgba(45, 212, 255, 0.1), transparent 65%),
+    radial-gradient(50% 55% at 8% 88%, rgba(19, 139, 255, 0.08), transparent 60%);
+}
+
+.cta-wash {
+  background:
+    radial-gradient(60% 70% at 18% 12%, rgba(45, 212, 255, 0.16), transparent 62%),
+    radial-gradient(55% 60% at 88% 90%, rgba(19, 139, 255, 0.2), transparent 58%);
+}
